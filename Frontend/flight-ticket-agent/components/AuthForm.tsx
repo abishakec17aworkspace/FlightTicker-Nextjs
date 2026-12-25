@@ -10,6 +10,7 @@ import {
   Lock,
   User,
   ArrowRight,
+  ShieldCheck,
 } from "lucide-react";
 
 interface AuthFormProps {
@@ -70,47 +71,58 @@ export default function AuthForm({ mode }: AuthFormProps) {
   };
 
   const inputClass =
-    "w-full bg-[#151515] border border-white/10 rounded-xl py-3.5 pl-11 pr-12 text-white placeholder:text-gray-500 outline-none transition focus:border-red-500 focus:ring-2 focus:ring-red-500/20";
+    "w-full rounded-xl border border-white/[0.09] bg-[#101318] py-3.5 pl-12 pr-12 text-[13px] tracking-wide text-white placeholder:text-white/25 outline-none transition-all duration-300 hover:border-white/15 focus:border-blue-400/60 focus:bg-[#131922] focus:ring-4 focus:ring-blue-400/[0.07]";
+
+  const labelClass =
+    "mb-2.5 block text-[11px] font-medium tracking-[0.12em] text-white/65";
 
   return (
-    <div className="w-full max-w-md">
+    <div className="w-full max-w-[410px]">
 
-      {/* Heading */}
-      <div className="mb-8">
-        <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-red-500/10 text-red-500">
-          <Lock size={23} />
+      {/* TOP BRANDING */}
+      <div className="mb-10">
+
+        <div className="mb-7 flex h-11 w-11 items-center justify-center rounded-xl border border-blue-400/15 bg-blue-400/[0.07] text-blue-300">
+          <ShieldCheck size={21} strokeWidth={1.5} />
         </div>
 
-        <h1 className="text-3xl font-bold tracking-tight text-white">
-          {isSignup ? "Create an account" : "Welcome back"}
+        <p className="mb-3 text-[9px] font-medium tracking-[0.35em] text-blue-300/80">
+          SKY-LANE PRIVATE ACCESS
+        </p>
+
+        <h1 className="font-[family-name:var(--font-outfit)] text-[34px] font-medium tracking-tight text-white">
+          {isSignup ? "Begin your journey." : "Welcome back."}
         </h1>
 
-        <p className="mt-2 text-sm text-gray-400">
+        <p className="mt-3 max-w-[340px] text-[13px] font-light leading-6 text-white/40">
           {isSignup
-            ? "Create your account to get started."
-            : "Enter your credentials to access your account."}
+            ? "Create your account and discover a more intelligent way to travel."
+            : "Your next journey begins where you left off. Sign in to continue."}
         </p>
+
       </div>
 
-      {/* Form */}
+
+      {/* AUTH FORM */}
       <form onSubmit={handleSubmit} className="space-y-5">
 
-        {/* Name */}
+        {/* FULL NAME */}
         {isSignup && (
           <div>
-            <label className="mb-2 block text-sm font-medium text-gray-300">
-              Full name
+            <label className={labelClass}>
+              FULL NAME
             </label>
 
             <div className="relative">
               <User
-                size={18}
-                className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500"
+                size={17}
+                strokeWidth={1.5}
+                className="absolute left-4 top-1/2 -translate-y-1/2 text-white/30 transition-colors"
               />
 
               <input
                 type="text"
-                placeholder="John Doe"
+                placeholder="Your full name"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 className={inputClass}
@@ -119,21 +131,23 @@ export default function AuthForm({ mode }: AuthFormProps) {
           </div>
         )}
 
-        {/* Email */}
+
+        {/* EMAIL */}
         <div>
-          <label className="mb-2 block text-sm font-medium text-gray-300">
-            Email address
+          <label className={labelClass}>
+            EMAIL ADDRESS
           </label>
 
           <div className="relative">
             <Mail
-              size={18}
-              className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500"
+              size={17}
+              strokeWidth={1.5}
+              className="absolute left-4 top-1/2 -translate-y-1/2 text-white/30"
             />
 
             <input
               type="email"
-              placeholder="you@example.com"
+              placeholder="name@example.com"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               className={inputClass}
@@ -141,16 +155,18 @@ export default function AuthForm({ mode }: AuthFormProps) {
           </div>
         </div>
 
-        {/* Password */}
+
+        {/* PASSWORD */}
         <div>
-          <label className="mb-2 block text-sm font-medium text-gray-300">
-            Password
+          <label className={labelClass}>
+            PASSWORD
           </label>
 
           <div className="relative">
             <Lock
-              size={18}
-              className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500"
+              size={17}
+              strokeWidth={1.5}
+              className="absolute left-4 top-1/2 -translate-y-1/2 text-white/30"
             />
 
             <input
@@ -164,30 +180,32 @@ export default function AuthForm({ mode }: AuthFormProps) {
             <button
               type="button"
               onClick={() => setShowPassword(!showPassword)}
-              className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-500 hover:text-white"
+              className="absolute right-4 top-1/2 -translate-y-1/2 text-white/30 transition hover:text-blue-300"
               aria-label="Toggle password visibility"
             >
-              {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+              {showPassword ? <EyeOff size={17} /> : <Eye size={17} />}
             </button>
           </div>
         </div>
 
-        {/* Confirm Password */}
+
+        {/* CONFIRM PASSWORD */}
         {isSignup && (
           <div>
-            <label className="mb-2 block text-sm font-medium text-gray-300">
-              Confirm password
+            <label className={labelClass}>
+              CONFIRM PASSWORD
             </label>
 
             <div className="relative">
               <Lock
-                size={18}
-                className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500"
+                size={17}
+                strokeWidth={1.5}
+                className="absolute left-4 top-1/2 -translate-y-1/2 text-white/30"
               />
 
               <input
                 type={showConfirmPassword ? "text" : "password"}
-                placeholder="Confirm your password"
+                placeholder="Re-enter your password"
                 value={confirmPassword}
                 onChange={(e) => setConfirmPassword(e.target.value)}
                 className={inputClass}
@@ -198,75 +216,98 @@ export default function AuthForm({ mode }: AuthFormProps) {
                 onClick={() =>
                   setShowConfirmPassword(!showConfirmPassword)
                 }
-                className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-500 hover:text-white"
+                className="absolute right-4 top-1/2 -translate-y-1/2 text-white/30 transition hover:text-blue-300"
                 aria-label="Toggle confirm password visibility"
               >
                 {showConfirmPassword ? (
-                  <EyeOff size={18} />
+                  <EyeOff size={17} />
                 ) : (
-                  <Eye size={18} />
+                  <Eye size={17} />
                 )}
               </button>
             </div>
           </div>
         )}
 
-        {/* Forgot Password */}
+
+        {/* FORGOT PASSWORD */}
         {!isSignup && (
-          <div className="flex justify-end">
+          <div className="flex justify-end pt-0.5">
             <Link
               href="/forgot-password"
-              className="text-sm text-red-400 hover:text-red-300"
+              className="text-[11px] tracking-wide text-blue-300/80 transition hover:text-blue-200"
             >
               Forgot password?
             </Link>
           </div>
         )}
 
-        {/* Feedback */}
+
+        {/* ERROR */}
         {error && (
-          <div className="rounded-lg border border-red-500/20 bg-red-500/10 p-3 text-sm text-red-400">
+          <div className="rounded-xl border border-red-400/20 bg-red-400/[0.07] px-4 py-3 text-xs text-red-300">
             {error}
           </div>
         )}
 
+
+        {/* SUCCESS */}
         {success && (
-          <div className="rounded-lg border border-green-500/20 bg-green-500/10 p-3 text-sm text-green-400">
+          <div className="rounded-xl border border-emerald-400/20 bg-emerald-400/[0.07] px-4 py-3 text-xs text-emerald-300">
             {success}
           </div>
         )}
 
-        {/* Submit */}
+
+        {/* SUBMIT BUTTON */}
         <button
           type="submit"
-          className="group flex w-full items-center justify-center gap-2 rounded-xl bg-red-500 py-3.5 font-semibold text-white transition hover:bg-red-600"
+          className="group flex w-full items-center justify-center gap-3 rounded-xl border border-blue-300/20 bg-gradient-to-r from-[#24558A] to-[#347BB5] py-4 text-[11px] font-semibold tracking-[0.18em] text-white shadow-[0_8px_30px_rgba(35,110,180,0.15)] transition-all duration-300 hover:-translate-y-0.5 hover:border-blue-200/40 hover:shadow-[0_10px_35px_rgba(35,110,180,0.25)] active:translate-y-0"
         >
-          {isSignup ? "Create Account" : "Sign In"}
+          {isSignup ? "CREATE ACCOUNT" : "SIGN IN"}
 
           <ArrowRight
-            size={18}
-            className="transition-transform group-hover:translate-x-1"
+            size={16}
+            className="transition-transform duration-300 group-hover:translate-x-1"
           />
         </button>
+
       </form>
 
-      {/* Switch */}
-      <div className="mt-7 text-center text-sm text-gray-400">
-        {isSignup ? "Already have an account?" : "Don't have an account?"}
 
-        {" "}
+      {/* ACCOUNT SWITCH */}
+      <div className="mt-8 flex items-center justify-center gap-1.5 text-[12px] text-white/40">
+
+        {isSignup
+          ? "Already have an account?"
+          : "New to Sky-lane?"}
 
         <Link
           href={isSignup ? "/login" : "/signup"}
-          className="font-semibold text-red-400 hover:text-red-300"
+          className="font-medium text-blue-300 transition hover:text-blue-200"
         >
-          {isSignup ? "Login" : "Sign up"}
+          {isSignup ? "Sign in" : "Create account"}
         </Link>
+
       </div>
 
-      <p className="mt-8 text-center text-xs text-gray-600">
-        By continuing, you agree to our Terms of Service and Privacy Policy.
-      </p>
+
+      {/* TERMS */}
+      <div className="mt-8 border-t border-white/[0.07] pt-6">
+
+        <p className="text-center text-[10px] leading-6 tracking-wide text-white/25">
+          By continuing, you agree to our{" "}
+          <Link href="/terms" className="text-white/45 transition hover:text-white/80">
+            Terms of Service
+          </Link>{" "}
+          and{" "}
+          <Link href="/privacy" className="text-white/45 transition hover:text-white/80">
+            Privacy Policy
+          </Link>.
+        </p>
+
+      </div>
+
     </div>
   );
 }
